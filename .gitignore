@@ -1,0 +1,7 @@
+test_files/
+.env
+__pycache__/
+*.db
+*.pyc
+.venv/
+data/
