@@ -11,10 +11,10 @@ This file is intended to be followed by someone six months from now with no othe
 
 | Claim | Evidence (command + result) |
 |---|---|
-| 41 files tracked | `git ls-files \| wc -l` → **41** |
+| 42 files tracked | `git ls-files \| wc -l` → **42** |
 | No unpushed commits | `git log --all --not --remotes --oneline \| wc -l` → **0** |
-| Two independent remotes hold the identical commit | `git ls-remote <remote> refs/heads/main` on both → both `9838e134…`, equal to local `HEAD` |
-| Server-independent copy exists | `git bundle create` → 92,990 bytes; cloned back, `HEAD` **and** tree hash `907044598c…` both matched, 41/41 files, 7/7 commits |
+| Two independent remotes hold the identical commit | `git ls-remote <remote> refs/heads/main` on both → identical to each other and to local `HEAD` |
+| Server-independent copy exists | `git bundle create` → ~100 KB; cloned back, `HEAD` **and** the tree hash both matched, 42/42 files, all commits (exact expected values are in `START-HERE.md` in the backup directory) |
 | No credential is in any commit | `git grep -F <API_LITELLM_KEY value> $(git rev-list --all)` → **0 commits** |
 | No secret file was ever committed on any branch | Every path that ever existed in history is: `.env.example`, `.gitignore`, `.gitlab-ci.yml`, `README.md`, `requirements.txt` — enumerated exhaustively via `git rev-list --objects --all` |
 | Largest blob ever committed | **49,650 bytes** (`ui/session_results.py`) — far below GitHub's 100 MB limit |
@@ -125,14 +125,14 @@ each other.
 
 | Category | Count |
 |---|---|
-| Tracked in git | 41 |
+| Tracked in git | 42 |
 | In `manifests/MANIFEST.sha256` (backed up + checksum-verified) | 42 |
 | Named regenerable cache — `__pycache__/`, `*.pyc` | 28 |
 | Transient / regenerated on next run — `evaluator.db-wal`, `evaluator.db-shm`, `data/.gitkeep` | 3 |
 | Secret, deliberately excluded, restored by hand — `.env` | 1 |
 | **Files in more than one category (overlap)** | **0** |
 | **Files in none of the above** | **0** |
-| **Total** | **115** |
+| **Total** | **116** |
 
 Reproduce it with the script in the backup directory (`verify.sh`).
 
