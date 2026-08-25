@@ -1,0 +1,3 @@
+# The application and its dependencies live in applicant-evaluator/.
+# Install with:  pip install -r applicant-evaluator/requirements.txt
+-r applicant-evaluator/requirements.txt
