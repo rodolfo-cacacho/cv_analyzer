@@ -1,7 +1,37 @@
-test_files/
+# ── Secrets ──────────────────────────────────────────────────────────────────
 .env
-__pycache__/
-*.db
-*.pyc
-.venv/
+.env.*
+*.env
+!.env.example
+secrets.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# ── Applicant data — NEVER commit (GDPR / personal data) ─────────────────────
 data/
+data_test/
+test_files/
+*.mbox
+*.csv
+*.xlsx
+
+# ── Databases ────────────────────────────────────────────────────────────────
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/
